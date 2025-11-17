@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOOK YOUR APPOINTMENT</title>
+  <link rel="stylesheet" href="appointment.css">
+
+</head>
+
+<body>
+  <header>
+    <div id="logo">CityCare</div>
+    <a href="index.html">Home</a>
+  </header>
+
+  <h1 id="heading">BOOK YOUR APPOINTMENT NOW!</h1>
+
+  <form id="appointmentForm">
+    <!-- name -->
+    <div class="form-group">
+      <label for="name">Enter your name:-</label>
+      <input type="text" id="name">
+      <div class="error" id="error-name"></div>
+    </div>
+
+    <!-- age -->
+    <div class="form-group">
+      <label for="age">Enter your age:-</label>
+      <input type="number" id="age">
+      <div class="error" id="error-age"></div>
+    </div>
+
+    <!-- gender -->
+    <div class="form-group full-width">
+      <label>Choose your gender:-</label>
+      <label for="male"><input type="radio" name="Gender" id="male" value="male"> Male</label>
+      <label for="female"><input type="radio" name="Gender" id="female" value="female"> Female</label>
+      <label for="other"><input type="radio" name="Gender" id="other" value="other"> Other</label>
+      <div class="error" id="error-gender"></div>
+    </div>
+
+    <!-- mobile -->
+    <div class="form-group">
+      <label for="phone">Enter your mobile number:-</label>
+      <input type="tel" id="phone">
+      <div class="error" id="error-phone"></div>
+    </div>
+
+    <!-- email -->
+    <div class="form-group">
+      <label for="email">Enter your e-mail address:-</label>
+      <input type="email" id="email">
+      <div class="error" id="error-email"></div>
+    </div>
+
+    <!-- department -->
+    <div class="form-group">
+      <label for="department">Choose Department:-</label>
+      <select name="departmentname" id="dropdownmenu">
+        <option value="">--Select--</option>
+        <option value="Cardiology">Cardiology</option>
+        <option value="Orthopedics">Orthopedics</option>
+        <option value="Neurology">Neurology</option>
+        <option value="others">Others</option>
+      </select>
+      <div class="error" id="error-department"></div>
+    </div>
+
+    <!-- date & time -->
+    <div class="form-group">
+      <label for="appointment">Choose date & time for appointment:-</label>
+      <input type="datetime-local" id="appointment">
+      <div class="error" id="error-appointment"></div>
+    </div>
+
+    <!-- address -->
+    <div class="form-group full-width">
+      <label for="address">Enter your address:-</label>
+      <input type="text" id="address">
+      <div class="error" id="error-address"></div>
+    </div>
+
+    <!-- submit -->
+    <div class="form-group full-width">
+      <button type="submit">SUBMIT</button>
+    </div>
+  </form>
+
+  <!-- Popup -->
+  <div class="overlay" id="overlay"></div>
+  <div class="popup" id="popup">
+    <h2>Your appointment has been booked!</h2>
+    <button onclick="closePopup()">OK</button>
+  </div>
+
+ 
+<script>
+  const form = document.getElementById("appointmentForm");
+  const popup = document.getElementById("popup");
+  const overlay = document.getElementById("overlay");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    let valid = true;
+
+    // Reset errors
+    document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+    // Name
+    const name = document.getElementById("name").value.trim();
+    if (!name) {
+      document.getElementById("error-name").textContent = "Please fill out this field.";
+      valid = false;
+    }
+
+    // Age
+    const age = document.getElementById("age").value.trim();
+    if (!age) {
+      document.getElementById("error-age").textContent = "Please fill out this field.";
+      valid = false;
+    }
+
+    // Gender
+    const gender = document.querySelector('input[name="Gender"]:checked');
+    if (!gender) {
+      document.getElementById("error-gender").textContent = "Please select your gender.";
+      valid = false;
+    }
+
+    // Phone
+    const phone = document.getElementById("phone").value.trim();
+    if (!phone) {
+      document.getElementById("error-phone").textContent = "Please fill out this field.";
+      valid = false;
+    }
+
+    // Email
+    const email = document.getElementById("email").value.trim();
+    if (!email) {
+      document.getElementById("error-email").textContent = "Please fill out this field.";
+      valid = false;
+    }
+
+    // Department
+    const dept = document.getElementById("dropdownmenu").value;
+    if (!dept) {
+      document.getElementById("error-department").textContent = "Please select a department.";
+      valid = false;
+    }
+
+    // Appointment date & time
+    const appointment = document.getElementById("appointment").value.trim();
+    if (!appointment) {
+      document.getElementById("error-appointment").textContent = "Please choose date & time.";
+      valid = false;
+    }
+
+    // Address
+    const address = document.getElementById("address").value.trim();
+    if (!address) {
+      document.getElementById("error-address").textContent = "Please fill out this field.";
+      valid = false;
+    }
+
+    // If valid -> show popup
+    if (valid) {
+      overlay.style.display = "block";
+      popup.style.display = "block";
+      form.reset();
+
+      // Auto redirect after 3 seconds
+      setTimeout(() => {
+        window.location.href = "../project.html"; 
+      }, 3000);
+    }
+  });
+
+  function closePopup() {
+    popup.style.display = "none";
+    overlay.style.display = "none";
+    
+    window.location.href = "index.html"; 
+  }
+</script>
+</body>
+</html>

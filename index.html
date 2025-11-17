@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City care</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link rel="stylesheet" href="mystyle.css">
+</head>
+
+<body>
+  <header id="top">
+    
+    <!-- main upper navigation bar -->
+    <div class="navbar">
+      <div id="logo">
+        Citycare
+      </div>
+      <!-- lower navigation links -->
+      <div id="navlinks">
+        <a href="#">Home</a>
+        
+        <a href="#services">Services</a>
+        <a href="branches.html">Branches</a>
+        <a id="emergency" href="tel:+919310204758">Emergency</a>
+        <a href="appointment.html" id="APPOINTMENT">BOOK APPOINTMENT</a>
+
+      </div>
+      <!-- Hamburger Icon -->
+<div class="hamburger" id="hamburger">
+  <span></span>
+  <span></span>
+  <span></span>
+
+</div>
+<script>const hamburger = document.getElementById('hamburger');
+const navlinks = document.getElementById('navlinks');
+
+hamburger.addEventListener('click', () => {
+  navlinks.classList.toggle('active');
+});
+
+</script>
+     
+
+    
+  </header>
+  <section id="top-slider">
+  <div class="slider-container-top">
+    <div class="slider-top" id="slider-top">
+      <div class="slide"><img src="img1.jpg" alt="Doctor 1"></div>
+      <div class="slide"><img src="hospital1.jpg" alt="Doctor 2"></div>
+    
+    </div>
+  </div>
+  <button class="prev-top">&#10094;</button>
+  <button class="next-top">&#10095;</button>
+</section>
+<script>
+// TOP SLIDER
+const sliderTop = document.getElementById("slider-top");
+const slides = document.querySelectorAll(".slide");
+let currentIndexTop = 0;
+
+function updateTopSlider() {
+  sliderTop.style.transform = `translateX(-${currentIndexTop * 100}%)`;
+}
+
+document.querySelector(".next-top").addEventListener("click", () => {
+  currentIndexTop = (currentIndexTop + 1) % slides.length;
+  updateTopSlider();
+});
+
+document.querySelector(".prev-top").addEventListener("click", () => {
+  currentIndexTop = (currentIndexTop - 1 + slides.length) % slides.length;
+  updateTopSlider();
+});
+
+// Auto slide every 4 seconds
+setInterval(() => {
+  currentIndexTop = (currentIndexTop + 1) % slides.length;
+  updateTopSlider();
+}, 4000);
+</script>
+
+
+
+
+  <section id="wish">
+    <h1 align="center">YOUR HEALTH MATTER TO US!</h1>
+  </section>
+  <!-- ABOUT US -->
+  <section id="sec2">
+    <div class="sec2-container">
+      <div class="sec2-text">
+        <h1>About us</h1><br>
+        <p>
+          At <em>City Care,</em> we are dedicated to bringing together advanced medical care and a compassionate
+          approach.
+          Our hospital is built on the values of trust, transparency, and respect, ensuring that every patient feels
+          cared
+          for and confident in their treatment. <br><br>
+
+          Our team of experienced doctors, skilled nurses, and supportive staff work round the clock to provide safe,
+          reliable, and patient-friendly services. We offer outpatient consultations, emergency care, diagnostic
+          facilities,
+          preventive health check-ups, and minor surgical procedures—all under one roof. <br><br>
+
+          Beyond treatment, we believe in guiding patients and their families with clear communication, honest advice,
+          and
+          personal attention. Every decision we make is centered on the well-being of our patients, because for us,
+          healthcare is not just about curing illnesses—it’s about caring for people. <br><br>
+
+          With modern facilities, <u>24×7 support</u>, and a commitment to continuous improvement, <em>City Care</em>
+          strives
+          to be a trusted healthcare partner for you and your family.
+        </p>
+      </div>
+      <div class="sec2-image" id="animatedImage">
+        <img src="aims.jpg" alt="AIMS Hospital">
+      </div>
+    </div>
+
+    <div id="info">
+      <div class="info">
+        <i class="fa-solid fa-bed-pulse"></i><br>
+        521+ Beds
+      </div>
+      <div class="info">
+        <i class="fa-solid fa-hospital"></i><br>
+        4 Branches
+      </div>
+      <div class="info">
+        <i class="fa-solid fa-user-doctor"></i><br>
+        525+ Doctors
+      </div>
+    </div>
+  </section>
+  <script>window.addEventListener('scroll', function () {
+      const image = document.getElementById('animatedImage');
+      const sec2 = document.getElementById('sec2');
+      const sec2Position = sec2.getBoundingClientRect().top;
+      const screenPosition = window.innerHeight / 1.3;
+
+      if (sec2Position < screenPosition) {
+        image.classList.add('visible');
+      }
+    });</script>
+  <!-- content -->
+
+  <h1 id="content" align="center">SPECIALIST IN</h1>
+  <section id="sec3">
+
+    <div class="SPECIALIST">
+      <i class="fa-solid fa-dna"></i>
+      <h3>Genetic Disorders</h3>
+    </div>
+    <div class="SPECIALIST">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <h3>Cardiology</h3>
+    </div>
+    <div class="SPECIALIST"><i class="fa-solid fa-brain"></i>
+      <h3>Neurology</h3>
+    </div>
+    <div class="SPECIALIST"><i class="fa-solid fa-tooth"></i>
+      <h3>Prosthodontist</h3>
+    </div>
+  </section>
+
+
+  <!-- services -->
+  <h1 align="center">Our Services</h1>
+  <section id="services">
+
+    <div class="services">
+      <i class="fa-duotone fa-solid fa-truck-medical"></i><br>
+      <p><b>24x7 Ambulance Service</b></p>
+    </div>
+
+    <div class="services"> <i class="fa-solid fa-suitcase-medical"></i><br>
+      <p><b>Emergency & Trauma Care</b></p>
+    </div>
+
+    <div class="services"><i class="fa-solid fa-house"></i><br>
+      <p><b>Home Sample Collection</b></p>
+    </div>
+
+    <div class="services"> <i class="fa-solid fa-laptop-medical"></i><br>
+      <p><b>Teleconsultation</b></p>
+    </div>
+
+  </section>
+  <script>
+    // sabhi services div select kar lo
+    const services = document.querySelectorAll(".services");
+
+    // scroll check function
+    function checkScroll() {
+      const triggerBottom = window.innerHeight * 0.85; // 85% viewport tak
+
+      services.forEach((service, index) => {
+        const boxTop = service.getBoundingClientRect().top;
+
+        if (boxTop < triggerBottom) {
+          // delay add karo taaki ek ek karke aaye
+          setTimeout(() => {
+            service.classList.add("active");
+          }, index * 300); // 300ms gap har box me
+        }
+      });
+    }
+
+    window.addEventListener("scroll", checkScroll);
+  </script>
+
+  <!-- technolgy advancement -->
+  <h1 id="techeading" align="center" style="color :black">Our Technological Advancements</h1>
+  <section id="sec4">
+    <div class="sec4-left">
+      <img id="techimg" src="tech image.png" alt="">
+    </div>
+
+    <div class="sec4-right">
+      <div class="slider-container">
+        <div class="slider" id="slider">
+          <!-- Duplicate slides added for smooth looping -->
+          <div class="tech">
+            <h3>CT Scanner (Computed Tomography)</h3>
+            <img src="ct scanner.jpg" alt="">
+            <p>Combines X-ray images to create cross-sectional views of the body.</p>
+          </div>
+
+          <div class="tech">
+            <h3>Smart ICU Monitors</h3>
+            <img src="icu monitors.jpg" alt="">
+            <p>Continuously track vitals like heart rate, oxygen levels, and blood pressure.</p>
+          </div>
+
+          <div class="tech">
+            <h3>Laser Therapy Equipment</h3>
+            <img src="laser.jpg" alt="">
+            <p>Used in dermatology, ophthalmology, and cancer treatments.</p>
+          </div>
+
+          <div class="tech">
+            <h3>Ultrasound Machines with 3D/4D Imaging</h3>
+            <img src="ultrasound.jpg" alt="">
+            <p>Used for pregnancy, cardiac, and abdominal imaging with real-time visuals.</p>
+          </div>
+
+          <div class="tech">
+            <h3>Automated Biochemistry Analyzer</h3>
+            <img src="automated biochemistry.avif" alt="">
+            <p>Performs blood and urine tests quickly with high accuracy.</p>
+          </div>
+
+          <div class="tech">
+            <h3>PET-CT Scanner</h3>
+            <img src="pet ct.jpeg" alt="">
+            <p>Detects cancer, heart disease, and brain disorders by imaging metabolic activity.</p>
+          </div>
+
+
+        </div>
+      </div>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+  </section>
+
+
+  <script>
+    const slider = document.getElementById("slider");
+    const techItems = document.querySelectorAll(".tech");
+    const totalItems = techItems.length;
+    const itemsPerSlide = 2;
+    const totalSlides = Math.ceil(totalItems / itemsPerSlide);
+
+    let currentIndex = 0;
+
+    function updateSlider() {
+      slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    document.querySelector(".next").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateSlider();
+    });
+
+    document.querySelector(".prev").addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      updateSlider();
+    });
+
+    // Auto Slide Smoothly
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateSlider();
+    }, 4000);
+  </script>
+
+  <!-- Insurance Section -->
+  <section id="insurance">
+    <div class="container">
+      <h2>Insurance & Cashless Facility</h2>
+      <p style="font-size: 20px;">
+        CityCare Hospital is empanelled with leading insurance providers and TPAs
+        to ensure hassle-free cashless treatment for our patients.
+      </p>
+
+      <!-- Logos Grid -->
+      <div class="insurance-logos">
+        <div class="logo-card">Star Health</div>
+        <div class="logo-card">ICICI Lombard</div>
+        <div class="logo-card">HDFC Ergo</div>
+        <div class="logo-card">New India Assurance</div>
+      </div>
+
+      <!-- Process Steps -->
+      <div class="insurance-steps">
+        <div class="step">1️⃣ Show Insurance Card</div>
+        <div class="step">2️⃣ Fill Request Form</div>
+        <div class="step">3️⃣ Get TPA Approval</div>
+        <div class="step">4️⃣ Avail Cashless Treatment</div>
+      </div>
+
+      <!-- Helpline Box -->
+      <div class="helpline">
+        <a href="tel:+919310204758">
+          For Insurance Queries Call: +91 9310204758</a>
+      </div>
+    </div>
+  </section>
+
+<!-- Footer Section -->
+<footer id="footer">
+  <div id="citycare">
+   <h3 align="center" style="font-size: larger;">CityCare</h3>
+    <p align="center" style="font-size: large;">Your Health,Our Priority</p></div>
+  <div class="footer-container">
+   
+    <!-- Left Column -->
+    <div class="footer-col">
+      <h3>Location</h3>
+      <p>Building no:-23/65, Nehru road ,Burari,New Delhi</p>
+      <p> +91 98765 43210</p>
+      <p> info@citycare.com</p>
+    </div>
+
+    <!-- Middle Column -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#top-slider">Home</a></li>
+        <li><a href="#sec2">About Us</a></li>
+        
+        <li><a href="#sec3">Services</a></li>
+        <li><a href="appointment.html">Appointment</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        
+      </ul>
+    </div>
+
+    <!-- Right Column -->
+    <div class="footer-col">
+      <h4>Visiting Hours</h4>
+      <p>Mon–Sat: 9:00 AM – 7:00 PM</p>
+      <p>Emergency: 24/7 Available</p>
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <p>© 2025 CityCare Hospital. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+
+</body>
+
+</html>

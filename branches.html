@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Branches</title>
+    <link rel="stylesheet" href="branches.css">
+   
+</head>
+
+<body>
+    <header>
+        <div id="logo">CityCare</div>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="appointment.html">Book Appointment</a>
+        </div>
+    </header>
+
+    
+
+    <!-- Branch 2 -->
+    <div class="branch-section">
+        <div class="branch-info">
+            <h2>CityCare Hospital - Patna</h2>
+            <p><strong>Opened:</strong> 2016</p>
+            <p><strong>Beds:</strong> 106</p>
+            <p><strong>Location:</strong> Patna, Bihar</p>
+            <p><strong>Phone:</strong> +91-987654XXXX</p>
+           
+        </div>
+        <div class="carousel-container">
+            <div class="carousel-slide">
+                <img src="patna.jpg" alt="">
+                <img src="patna1.jpg" alt="">
+                <img src="patna2.jpg" alt="">
+            </div>
+            <button class="prev">&#10094;</button><button class="next">&#10095;</button>
+        </div>
+    </div>
+    <!-- branch 3 -->
+    <div class="branch-section">
+        <div class="branch-info">
+            <h2>CityCare Hospital - Muzzfarpur</h2>
+            <p><strong>Opened:</strong> 2018</p>
+            <p><strong>Beds:</strong> 104</p>
+            <p><strong>Location:</strong> Muzzfarpur, Bihar</p>
+            <p><strong>Phone:</strong> +91-987676XXXX</p>
+           
+        </div>
+        <div class="carousel-container">
+            <div class="carousel-slide">
+                <img src="mfp4.jpg" alt="">
+                <img src="mfp1.jpeg" alt="">
+                <img src="mfp2.jpg" alt="">
+              
+            </div>
+            <button class="prev">&#10094;</button><button class="next">&#10095;</button>
+        </div>
+    </div>
+    <!-- branch 4 -->
+    <div class="branch-section">
+        <div class="branch-info">
+            <h2>CityCare Hospital - Kolkata</h2>
+            <p><strong>Opened:</strong> 2014</p>
+            <p><strong>Beds:</strong> 103</p>
+            <p><strong>Location:</strong> Nehur road, Kolkata,West Bengal</p>
+            <p><strong>Phone:</strong> +91-9876543220</p>
+            
+        </div>
+        <div class="carousel-container">
+            <div class="carousel-slide">
+                <img src="kolkata.jpg" alt="">
+                <img src="kolkata1.jpg" alt="">
+                <img src="kolkata2.jpg" alt="">
+               
+            </div>
+            <button class="prev">&#10094;</button><button class="next">&#10095;</button>
+        </div>
+    </div>
+    <!-- branch5 -->
+    <div class="branch-section">
+        <div class="branch-info">
+            <h2>CityCare Hospital - New Delhi</h2>
+            <p><strong>Opened:</strong> 2010</p>
+            <p><strong>Beds:</strong> 105</p>
+            <p><strong>Location:</strong> Kalkaji, New Delhi</p>
+            <p><strong>Phone:</strong> +91-9876543220</p>
+           
+        </div>
+        <div class="carousel-container">
+            <div class="carousel-slide">
+                <img src="main view1.webp" alt="">
+                <img src="delhi.jpg" alt="">
+                <img src="delhi2.jpg" alt="">
+                
+            </div>
+            <button class="prev">&#10094;</button><button class="next">&#10095;</button>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll(".carousel-container").forEach((carousel) => {
+            const slide = carousel.querySelector(".carousel-slide");
+            const images = slide.querySelectorAll("img");
+            const prev = carousel.querySelector(".prev");
+            const next = carousel.querySelector(".next");
+            let counter = 0;
+
+            function showSlide() {
+                slide.style.transform = `translateX(${-counter * 100}%)`;
+            }
+
+            next.addEventListener("click", () => {
+                counter = (counter + 1) % images.length;
+                showSlide();
+            });
+
+            prev.addEventListener("click", () => {
+                counter = (counter - 1 + images.length) % images.length;
+                showSlide();
+            });
+
+            // Auto slide every 4s
+            setInterval(() => {
+                counter = (counter + 1) % images.length;
+                showSlide();
+            }, 4000);
+        });
+    </script>
+</body>
+
+</html>
